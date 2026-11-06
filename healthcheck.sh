@@ -13,6 +13,13 @@ for service in $SERVICES; do
     if systemctl is-active "$service" > /dev/null; then
 	log "$service: OK"
     else
-	log "#service: STOPPED"
+	log "$service: STOPPED, RESTARTING"
+	sudo systemctl restart "$service" || true
+	if systemctl is-active "$service" > /dev/null; then
+	    log "$service RESTARTED"
+	    log "$service: OK"
+	else
+	    log "$service: RESTARTING NOT FINISHED"
+	fi
     fi
 done
