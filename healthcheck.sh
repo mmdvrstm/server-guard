@@ -2,8 +2,11 @@
 
 set -euo pipefail
 
-LOG_FILE="/home/ubuntu/server-guard/logs/healthcheck.log"
+LOG_DIR="/home/ubuntu/server-guard/logs"
+LOG_FILE="$LOG_DIR/healthcheck.log"
 SERVICES="nginx ssh cron"
+
+mkdir -p "$LOG_DIR"
 
 log() {
     echo "[$(date "+%F %T")] $1" >> "$LOG_FILE"

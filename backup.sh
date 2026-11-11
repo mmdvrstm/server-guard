@@ -5,7 +5,11 @@ SOURCE_DIR="/etc/nginx"
 
 BACKUP_DIR="/home/ubuntu/server-guard/backups"
 
-LOG_FILE="/home/ubuntu/server-guard/logs/backup.log"
+LOG_DIR="/home/ubuntu/server-guard/logs"
+
+LOG_FILE="$LOG_DIR/backup.log"
+
+mkdir -p "$BACKUP_DIR" "$LOG_DIR"
 
 DATE=$(date "+%F-%H_%M_%S")
 
