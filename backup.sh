@@ -3,7 +3,7 @@ set -euo pipefail
 
 SOURCE_DIR="/etc/nginx"
 
-BACKUP_DIR="/home/ubuntu/server-guard/backups"
+BACKUP_DIR="/home/ubuntu/server-guard/backups/nginx"
 
 LOG_DIR="/home/ubuntu/server-guard/logs"
 
